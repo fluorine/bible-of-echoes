@@ -1,0 +1,42 @@
+{
+  "en": {
+    "JHN1": {
+      "4": "In him was life, and the life was the light of men.",
+      "5": "The light shines in the darkness, and the darkness hasn’t overcome it."
+    },
+    "JHN8": {
+      "12": "Again, therefore, Jesus spoke to them, saying, “I am the light of the world. He who follows me will not walk in the darkness, but will have the light of life.”"
+    },
+    "JHN12": {
+      "35": "Jesus therefore said to them, “Yet a little while the light is with you. Walk while you have the light, that darkness doesn’t overtake you. He who walks in the darkness doesn’t know where he is going.",
+      "36": "While you have the light, believe in the light, that you may become children of light.” Jesus said these things, and he departed and hid himself from them."
+    },
+    "MAT4": {
+      "16": "the people who sat in darkness saw a great light; to those who sat in the region and shadow of death, to them light has dawned.”"
+    },
+    "LUK1": {
+      "78": "because of the tender mercy of our God, by which the dawn from on high will visit us,",
+      "79": "to shine on those who sit in darkness and the shadow of death; to guide our feet into the way of peace.”"
+    }
+  },
+  "es": {
+    "JHN1": {
+      "4": "En él estaba la vida, y la vida era la luz de los hombres.",
+      "5": "Y la luz en las tinieblas resplandece; mas las tinieblas no la comprendieron."
+    },
+    "JHN8": {
+      "12": "Y hablóles Jesús otra vez, diciendo: Yo soy la luz del mundo: el que me sigue, no andará en tinieblas, mas tendrá la lumbre de la vida."
+    },
+    "JHN12": {
+      "35": "Entonces Jesús les dice: Aun por un poco estará la luz entre vosotros: andad entre tanto que tenéis luz, porque no os sorprendan las tinieblas; porque el que anda en tinieblas, no sabe dónde va.",
+      "36": "Entre tanto que tenéis la luz, creed en la luz, para que seáis hijos de luz. Estas cosas habló Jesús, y fuése, y escondióse de ellos."
+    },
+    "MAT4": {
+      "16": "El pueblo asentado en tinieblas, vió gran luz; y á los sentados en región y sombra de muerte, luz les esclareció."
+    },
+    "LUK1": {
+      "78": "Por las entrañas de misericordia de nuestro Dios, con que nos visitó de lo alto el Oriente,",
+      "79": "Para dar luz á los que habitan en tinieblas y en sombra de muerte; para encaminar nuestros pies por camino de paz."
+    }
+  }
+}
