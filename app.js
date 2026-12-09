@@ -34,36 +34,33 @@ function makeSimilarity(bookCode, chapterNumber, verseNumber) {
  const summary = document.createElement('summary');
  summary.className = 'ai-match-trigger';
  summary.textContent = spanish ? 'Versículos similares' : 'Similar verses';
- const body = document.createElement('span');
+ const body = document.createElement('div');
  body.className = 'echo-panel';
  body.setAttribute('aria-live', 'polite');
  details.append(summary, body);
- let loaded = false;
- details.addEventListener('toggle', async () => {
-  if (!details.open || loaded) return;
-  loaded = true;
-  body.textContent = spanish ? 'Cargando…' : 'Loading…';
-  const key = bookCode + '-' + chapterNumber;
-  try {
-   if (!similarityCache.has(key)) {
-    similarityCache.set(key, fetch('similarity/' + key + '.json').then(response => {
-     if (!response.ok) throw Error('Similarity data unavailable');
-     return response.json();
-    }).catch(error => {
-     similarityCache.delete(key);
-     throw error;
-    }));
-   }
-   const rows = ((await similarityCache.get(key))[verseNumber] || []).filter(row => row[4] >= 0.65);
+ details.hidden = true;
+ const key = bookCode + '-' + chapterNumber;
+ if (!similarityCache.has(key)) {
+  similarityCache.set(key, fetch('similarity/' + key + '.json').then(response => {
+   if (!response.ok) throw Error('Similarity data unavailable');
+   return response.json();
+  }).catch(error => {
+   similarityCache.delete(key);
+   throw error;
+  }));
+ }
+ similarityCache.get(key).then(chapterMatches => {
+   if (!details.isConnected) return;
+   const rows = (chapterMatches[verseNumber] || []).filter(row => row[4] >= 0.65);
+   if (!rows.length) return;
+   summary.textContent += ' (' + rows.length + ')';
+   details.hidden = false;
    const note = document.createElement('span');
    note.className = 'echo-intro';
    note.textContent = spanish
     ? 'Similitud por embeddings del texto inglés (mínimo 0,65).'
     : 'Embedding similarity using the World English Bible (minimum 0.65).';
    body.replaceChildren(note);
-   if (!rows.length) {
-    body.append(spanish ? 'Ningún versículo alcanza el umbral.' : 'No verses meet the cutoff.');
-   }
    for (const [code, chapter, verse, text, score] of rows) {
     const names = similarityNames[code];
     const verseText = data[lang]?.[code]?.[chapter]?.[verse];
@@ -81,11 +78,7 @@ function makeSimilarity(bookCode, chapterNumber, verseNumber) {
     item.append(reference, quote);
     body.append(item);
    }
-  } catch {
-   loaded = false;
-   body.textContent = spanish ? 'No se pudieron cargar las coincidencias. Vuelve a abrir esta sección.' : 'Matches could not load. Reopen this section to try again.';
-  }
- });
+ }).catch(() => {});
  return details;
 }
 
